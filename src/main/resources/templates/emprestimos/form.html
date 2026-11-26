@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: cabeca('Novo empréstimo')}"></head>
+<body>
+
+<div th:replace="~{fragments/layout :: menu('emprestimos')}"></div>
+
+<main class="container">
+
+    <h1>Novo empréstimo</h1>
+
+    <div th:if="${erro}" class="mensagem erro" th:text="${erro}"></div>
+
+    <form th:action="@{/emprestimos}" method="post">
+
+        <label for="livroId">Livro:</label>
+        <select id="livroId" name="livroId" required>
+            <option value="">Selecione um livro</option>
+
+            <option th:each="livro : ${livros}"
+                    th:value="${livro.id}"
+                    th:text="${livro.titulo + ' - Disponíveis: ' + livro.quantidadeDisponivel}"
+                    th:disabled="${livro.quantidadeDisponivel <= 0}">
+            </option>
+        </select>
+
+        <label for="leitorId">Leitor:</label>
+        <select id="leitorId" name="leitorId" required>
+            <option value="">Selecione um leitor</option>
+
+            <option th:each="leitor : ${leitores}"
+                    th:value="${leitor.id}"
+                    th:text="${leitor.nome}">
+            </option>
+        </select>
+
+        <button type="submit">Registrar empréstimo</button>
+
+        <a th:href="@{/emprestimos}">Cancelar</a>
+
+    </form>
+
+</main>
+
+</body>
+</html>

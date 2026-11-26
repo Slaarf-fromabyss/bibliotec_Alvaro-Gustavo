@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: cabeca('Empréstimos')}"></head>
+<body>
+
+<div th:replace="~{fragments/layout :: menu('emprestimos')}"></div>
+
+<main class="container">
+    <h1>Empréstimos</h1>
+
+    <div th:if="${sucesso}" class="mensagem sucesso" th:text="${sucesso}"></div>
+    <div th:if="${erro}" class="mensagem erro" th:text="${erro}"></div>
+
+    <a th:href="@{/emprestimos/novo}" class="botao">
+        Novo empréstimo
+    </a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Livro</th>
+            <th>Leitor</th>
+            <th>Data do empréstimo</th>
+            <th>Devolução prevista</th>
+            <th>Data da devolução</th>
+            <th>Status</th>
+            <th>Ação</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="emprestimo : ${emprestimos}">
+            <td th:text="${emprestimo.livro.titulo}"></td>
+            <td th:text="${emprestimo.leitor.nome}"></td>
+            <td th:text="${emprestimo.dataEmprestimo}"></td>
+            <td th:text="${emprestimo.dataPrevistaDevolucao}"></td>
+            <td th:text="${emprestimo.dataDevolucao != null ? emprestimo.dataDevolucao : '-'}"></td>
+            <td th:text="${emprestimo.status}"></td>
+            <td>
+                <form th:if="${emprestimo.status.name() == 'ATIVO'}"
+                      th:action="@{/emprestimos/{id}/devolver(id=${emprestimo.id})}"
+                      method="post">
+                    <button type="submit">Devolver</button>
+                </form>
+                <span th:if="${emprestimo.status.name() == 'DEVOLVIDO'}">
+                    Finalizado
+                </span>
+            </td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(emprestimos)}">
+            <td colspan="7">Nenhum empréstimo cadastrado.</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+</body>
+</html>
