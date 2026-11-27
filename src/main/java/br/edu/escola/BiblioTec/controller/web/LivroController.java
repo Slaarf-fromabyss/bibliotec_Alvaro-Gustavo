@@ -4,6 +4,7 @@ package br.edu.escola.BiblioTec.controller.web;
 import br.edu.escola.BiblioTec.model.Livro;
 import br.edu.escola.BiblioTec.service.LivroService;
 import br.edu.escola.BiblioTec.service.CategoriaService;
+import br.edu.escola.BiblioTec.service.RegraNegocioException;
 
 import jakarta.validation.Valid;
 
@@ -76,6 +77,16 @@ public class LivroController {
             );
 
             return "redirect:/livros";
+
+        } catch (RegraNegocioException e) {
+            resultado.rejectValue(
+                    "quantidadeTotal",
+                    "quantidade.insuficiente",
+                    e.getMessage()
+            );
+
+            carregarCategorias(model);
+            return "livros/form";
 
         } catch (IllegalArgumentException e) {
             resultado.reject("erro", e.getMessage());

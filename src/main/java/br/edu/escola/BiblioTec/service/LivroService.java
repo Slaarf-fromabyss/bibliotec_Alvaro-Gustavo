@@ -1,9 +1,10 @@
-
 package br.edu.escola.BiblioTec.service;
 
 import br.edu.escola.BiblioTec.model.Livro;
+import br.edu.escola.BiblioTec.model.StatusEmprestimo;
 import br.edu.escola.BiblioTec.repository.LivroRepository;
 import br.edu.escola.BiblioTec.repository.CategoriaRepository;
+import br.edu.escola.BiblioTec.repository.EmprestimoRepository;
 
 import org.springframework.stereotype.Service;
 
@@ -14,13 +15,16 @@ public class LivroService {
 
     private final LivroRepository livroRepository;
     private final CategoriaRepository categoriaRepository;
+    private final EmprestimoRepository emprestimoRepository;
 
     public LivroService(
             LivroRepository livroRepository,
-            CategoriaRepository categoriaRepository) {
+            CategoriaRepository categoriaRepository,
+            EmprestimoRepository emprestimoRepository) {
 
         this.livroRepository = livroRepository;
         this.categoriaRepository = categoriaRepository;
+        this.emprestimoRepository = emprestimoRepository;
     }
 
     public List<Livro> listarTodos() {
@@ -45,6 +49,7 @@ public class LivroService {
         }
 
         if (livro.getId() == null) {
+
             if (livroRepository.existsByIsbn(livro.getIsbn())) {
                 throw new IllegalArgumentException("Este ISBN já está cadastrado.");
             }
@@ -52,7 +57,8 @@ public class LivroService {
             livro.setQuantidadeDisponivel(livro.getQuantidadeTotal());
 
         } else {
-            Livro existente = buscarPorId(livro.getId());
+
+            buscarPorId(livro.getId());
 
             boolean isbnDuplicado = livroRepository.findByIsbn(livro.getIsbn())
                     .filter(outro -> !outro.getId().equals(livro.getId()))
@@ -62,17 +68,21 @@ public class LivroService {
                 throw new IllegalArgumentException("Este ISBN já está cadastrado.");
             }
 
-            int emprestados = existente.getQuantidadeTotal()
-                    - existente.getQuantidadeDisponivel();
+            long emprestados = emprestimoRepository
+                    .countByLivroIdAndStatus(
+                            livro.getId(),
+                            StatusEmprestimo.ATIVO
+                    );
 
             if (livro.getQuantidadeTotal() < emprestados) {
-                throw new IllegalArgumentException(
-                        "A quantidade total não pode ser menor que os livros emprestados."
+                throw new RegraNegocioException(
+                        "O total não pode ser menor que os "
+                                + emprestados + " exemplares emprestados."
                 );
             }
 
             livro.setQuantidadeDisponivel(
-                    livro.getQuantidadeTotal() - emprestados
+                    (int) (livro.getQuantidadeTotal() - emprestados)
             );
         }
 

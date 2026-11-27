@@ -90,4 +90,9 @@ public class Emprestimo {
     public void setStatus(StatusEmprestimo status) {
         this.status = status;
     }
+
+    public boolean isAtrasado() {
+        return status == StatusEmprestimo.ATIVO
+                && dataPrevistaDevolucao.isBefore(LocalDate.now());
+    }
 }

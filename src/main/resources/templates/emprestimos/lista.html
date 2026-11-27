@@ -7,14 +7,19 @@
 <div th:replace="~{fragments/layout :: menu('emprestimos')}"></div>
 
 <main class="container">
-    <h1>Empréstimos</h1>
+
+    <h1 th:text="${titulo}">Empréstimos</h1>
 
     <div th:if="${sucesso}" class="mensagem sucesso" th:text="${sucesso}"></div>
     <div th:if="${erro}" class="mensagem erro" th:text="${erro}"></div>
 
-    <a th:href="@{/emprestimos/novo}" class="botao">
-        Novo empréstimo
-    </a>
+    <div style="margin-bottom: 20px;">
+        <a th:href="@{/emprestimos}" class="botao">Todos</a>
+        <a th:href="@{/emprestimos/atrasados}" class="botao">Atrasados</a>
+        <a th:href="@{/emprestimos/novo}" class="botao">
+            Novo empréstimo
+        </a>
+    </div>
 
     <table>
         <thead>
@@ -30,19 +35,27 @@
         </thead>
 
         <tbody>
-        <tr th:each="emprestimo : ${emprestimos}">
+
+        <tr th:each="emprestimo : ${emprestimos}"
+            th:class="${emprestimo.atrasado} ? 'linha-atrasada' : ''">
+
             <td th:text="${emprestimo.livro.titulo}"></td>
             <td th:text="${emprestimo.leitor.nome}"></td>
             <td th:text="${emprestimo.dataEmprestimo}"></td>
             <td th:text="${emprestimo.dataPrevistaDevolucao}"></td>
+
             <td th:text="${emprestimo.dataDevolucao != null ? emprestimo.dataDevolucao : '-'}"></td>
-            <td th:text="${emprestimo.status}"></td>
+
+            <td th:text="${emprestimo.atrasado ? 'Atrasado' : emprestimo.status}"></td>
+
             <td>
                 <form th:if="${emprestimo.status.name() == 'ATIVO'}"
                       th:action="@{/emprestimos/{id}/devolver(id=${emprestimo.id})}"
                       method="post">
+
                     <button type="submit">Devolver</button>
                 </form>
+
                 <span th:if="${emprestimo.status.name() == 'DEVOLVIDO'}">
                     Finalizado
                 </span>
@@ -50,10 +63,12 @@
         </tr>
 
         <tr th:if="${#lists.isEmpty(emprestimos)}">
-            <td colspan="7">Nenhum empréstimo cadastrado.</td>
+            <td colspan="7">Nenhum empréstimo encontrado.</td>
         </tr>
+
         </tbody>
     </table>
+
 </main>
 
 </body>

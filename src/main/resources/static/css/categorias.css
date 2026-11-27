@@ -219,4 +219,25 @@ div.acoes {
     .formulario {
         padding: 1rem;
     }
+
+    /* Empréstimos atrasados */
+    table tbody tr.linha-atrasada td {
+        background: #f8d7d3 !important;
+        color: #7a1f17 !important;
+        font-weight: bold !important;
+    }
+
+    table tbody tr.linha-atrasada:hover td {
+        background: #f1b9b2 !important;
+    }
+}
+/* Destaque de empréstimos atrasados em qualquer tela */
+table tbody tr.linha-atrasada td {
+    background-color: #f8d7d3 !important;
+    color: #7a1f17 !important;
+    font-weight: bold !important;
+}
+
+table tbody tr.linha-atrasada:hover td {
+    background-color: #f1b9b2 !important;
 }

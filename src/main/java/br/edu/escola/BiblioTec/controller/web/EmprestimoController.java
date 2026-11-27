@@ -1,12 +1,11 @@
 
 package br.edu.escola.BiblioTec.controller.web;
 
-import br.edu.escola.BiblioTec.model.Livro;
-import br.edu.escola.BiblioTec.model.Leitor;
 import br.edu.escola.BiblioTec.repository.LivroRepository;
 import br.edu.escola.BiblioTec.repository.LeitorRepository;
 import br.edu.escola.BiblioTec.service.EmprestimoService;
 import br.edu.escola.BiblioTec.service.RegraNegocioException;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -32,6 +31,14 @@ public class EmprestimoController {
     @GetMapping
     public String listar(Model model) {
         model.addAttribute("emprestimos", emprestimoService.listarTodos());
+        model.addAttribute("titulo", "Empréstimos");
+        return "emprestimos/lista";
+    }
+
+    @GetMapping("/atrasados")
+    public String listarAtrasados(Model model) {
+        model.addAttribute("emprestimos", emprestimoService.listarAtrasados());
+        model.addAttribute("titulo", "Empréstimos atrasados");
         return "emprestimos/lista";
     }
 

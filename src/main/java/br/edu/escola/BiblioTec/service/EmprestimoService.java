@@ -90,4 +90,11 @@ public class EmprestimoService {
 
         return emprestimoRepository.save(emprestimo);
     }
+
+    public List<Emprestimo> listarAtrasados() {
+        return emprestimoRepository.buscarAtrasados(
+                StatusEmprestimo.ATIVO,
+                LocalDate.now()
+        );
+    }
 }
