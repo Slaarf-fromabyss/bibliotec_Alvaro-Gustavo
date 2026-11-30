@@ -100,11 +100,18 @@ public class LivroController {
             @PathVariable Long id,
             RedirectAttributes redirectAttributes) {
 
-        livroService.excluir(id);
+        try {
+            livroService.excluir(id);
 
-        redirectAttributes.addFlashAttribute(
-                "mensagem", "Livro excluído com sucesso!"
-        );
+            redirectAttributes.addFlashAttribute(
+                    "mensagem", "Livro excluído com sucesso!"
+            );
+
+        } catch (RegraNegocioException e) {
+            redirectAttributes.addFlashAttribute(
+                    "erro", e.getMessage()
+            );
+        }
 
         return "redirect:/livros";
     }

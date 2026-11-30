@@ -14,11 +14,13 @@
     <div th:if="${erro}" class="mensagem erro" th:text="${erro}"></div>
 
     <div style="margin-bottom: 20px;">
-        <a th:href="@{/emprestimos}" class="botao">Todos</a>
-        <a th:href="@{/emprestimos/atrasados}" class="botao">Atrasados</a>
-        <a th:href="@{/emprestimos/novo}" class="botao">
-            Novo empréstimo
-        </a>
+        <div class="acoes-emprestimos">
+            <a th:href="@{/emprestimos}" class="botao">Todos</a>
+            <a th:href="@{/emprestimos/ativos}" class="botao">Ativos</a>
+            <a th:href="@{/emprestimos/atrasados}" class="botao">Atrasados</a>
+            <a th:href="@{/emprestimos/devolvidos}" class="botao">Devolvidos</a>
+            <a th:href="@{/emprestimos/novo}" class="botao">Novo empréstimo</a>
+        </div>
     </div>
 
     <table>

@@ -13,6 +13,8 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import br.edu.escola.BiblioTec.service.RegraNegocioException;
+
 @Controller
 @RequestMapping("/leitores")
 public class LeitorController {
@@ -76,11 +78,18 @@ public class LeitorController {
             @PathVariable Long id,
             RedirectAttributes redirectAttributes) {
 
-        leitorService.excluir(id);
+        try {
+            leitorService.excluir(id);
 
-        redirectAttributes.addFlashAttribute(
-                "mensagem", "Leitor excluído com sucesso!"
-        );
+            redirectAttributes.addFlashAttribute(
+                    "mensagem", "Leitor excluído com sucesso!"
+            );
+
+        } catch (RegraNegocioException e) {
+            redirectAttributes.addFlashAttribute(
+                    "erro", e.getMessage()
+            );
+        }
 
         return "redirect:/leitores";
     }

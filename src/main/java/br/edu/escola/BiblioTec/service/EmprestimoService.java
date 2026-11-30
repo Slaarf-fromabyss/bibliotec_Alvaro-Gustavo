@@ -97,4 +97,18 @@ public class EmprestimoService {
                 LocalDate.now()
         );
     }
+
+    public List<Emprestimo> listarAtivos() {
+        return emprestimoRepository
+                .findAllByStatusOrderByDataEmprestimoDescIdDesc(
+                        StatusEmprestimo.ATIVO
+                );
+    }
+
+    public List<Emprestimo> listarDevolvidos() {
+        return emprestimoRepository
+                .findAllByStatusOrderByDataEmprestimoDescIdDesc(
+                        StatusEmprestimo.DEVOLVIDO
+                );
+    }
 }

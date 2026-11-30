@@ -28,4 +28,12 @@ public interface EmprestimoRepository extends JpaRepository<Emprestimo, Long> {
             @Param("status") StatusEmprestimo status,
             @Param("hoje") LocalDate hoje
     );
+
+    List<Emprestimo> findAllByStatusOrderByDataEmprestimoDescIdDesc(
+            StatusEmprestimo status
+    );
+
+    long countByLivro_Id(Long livroId);
+
+    long countByLeitor_Id(Long leitorId);
 }

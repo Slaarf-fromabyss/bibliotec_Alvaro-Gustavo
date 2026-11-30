@@ -21,6 +21,9 @@
      th:text="${mensagem}">
 </div>
 
+<div class="mensagem" th:if="${erro}" th:text="${erro}">
+</div>
+
 <table>
     <caption>Leitores cadastrados no BiblioTec</caption>
 

@@ -42,6 +42,20 @@ public class EmprestimoController {
         return "emprestimos/lista";
     }
 
+    @GetMapping("/ativos")
+    public String listarAtivos(Model model) {
+        model.addAttribute("emprestimos", emprestimoService.listarAtivos());
+        model.addAttribute("titulo", "Empréstimos ativos");
+        return "emprestimos/lista";
+    }
+
+    @GetMapping("/devolvidos")
+    public String listarDevolvidos(Model model) {
+        model.addAttribute("emprestimos", emprestimoService.listarDevolvidos());
+        model.addAttribute("titulo", "Empréstimos devolvidos");
+        return "emprestimos/lista";
+    }
+
     @GetMapping("/novo")
     public String novo(Model model) {
         model.addAttribute("livros", livroRepository.findAll());

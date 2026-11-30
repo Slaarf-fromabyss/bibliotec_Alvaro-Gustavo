@@ -19,6 +19,9 @@
 <div class="mensagem" th:if="${mensagem}" th:text="${mensagem}">
 </div>
 
+<div class="mensagem" th:if="${erro}" th:text="${erro}">
+</div>
+
 <form class="barra" th:action="@{/livros}" method="get">
     <label for="titulo">Pesquisar livro:</label>
 

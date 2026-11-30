@@ -3,6 +3,7 @@ package br.edu.escola.BiblioTec.service;
 
 import br.edu.escola.BiblioTec.model.Leitor;
 import br.edu.escola.BiblioTec.repository.LeitorRepository;
+import br.edu.escola.BiblioTec.repository.EmprestimoRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -11,9 +12,13 @@ import java.util.List;
 public class LeitorService {
 
     private final LeitorRepository leitorRepository;
+    private final EmprestimoRepository emprestimoRepository;
 
-    public LeitorService(LeitorRepository leitorRepository) {
+    public LeitorService(
+            LeitorRepository leitorRepository,
+            EmprestimoRepository emprestimoRepository) {
         this.leitorRepository = leitorRepository;
+        this.emprestimoRepository = emprestimoRepository;
     }
 
     public List<Leitor> listarTodos() {
@@ -53,6 +58,16 @@ public class LeitorService {
     }
 
     public void excluir(Long id) {
-        leitorRepository.deleteById(id);
+        Leitor leitor = buscarPorId(id);
+
+        long emprestimos = emprestimoRepository.countByLeitor_Id(id);
+
+        if (emprestimos > 0) {
+            throw new RegraNegocioException(
+                    "Não é possível excluir este leitor porque ele possui empréstimos registrados."
+            );
+        }
+
+        leitorRepository.delete(leitor);
     }
 }
