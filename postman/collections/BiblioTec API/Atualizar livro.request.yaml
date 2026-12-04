@@ -1,0 +1,22 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/livros/4
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"titulo\": \"O Pequeno Principe - Edicao Atualizada\",\r
+
+    \  \"autor\": \"Antoine de Saint-Exupery\",\r
+
+    \  \"isbn\": \"9788522031439\",\r
+
+    \  \"anoPublicacao\": 1943,\r
+
+    \  \"quantidadeTotal\": 5,\r
+
+    \  \"categoriaId\": 2\r
+
+    }"
+order: 5000

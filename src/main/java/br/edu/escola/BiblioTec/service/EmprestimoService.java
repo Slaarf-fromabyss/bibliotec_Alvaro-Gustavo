@@ -111,4 +111,9 @@ public class EmprestimoService {
                         StatusEmprestimo.DEVOLVIDO
                 );
     }
+
+
+    public boolean existe(Long id) {
+        return emprestimoRepository.existsById(id);
+    }
 }

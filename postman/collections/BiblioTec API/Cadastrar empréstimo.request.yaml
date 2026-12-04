@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/emprestimos
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"livroId\": 2,\r
+
+    \  \"leitorId\": 5\r
+
+    }"
+order: 7000

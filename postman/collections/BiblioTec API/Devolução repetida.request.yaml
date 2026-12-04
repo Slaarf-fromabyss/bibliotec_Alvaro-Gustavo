@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/emprestimos/6/devolucao
+method: PATCH
+body:
+  type: json
+  content: ""
+order: 10000
